@@ -33,8 +33,8 @@ required on every supported host.
 | `interface.niri`                     | NixOS with Home Manager                       |
 | `platform.nixos`                     | NixOS                                         |
 | `platform.desktop`                   | Physical NixOS desktop                        |
-| `platform.intel-nvidia-desktop`      | Intel/NVIDIA physical NixOS desktop           |
 | `platform.laptop`                    | Physical NixOS laptop                         |
+| `platform.nvidia-desktop`            | Physical NixOS desktop with an NVIDIA GPU     |
 | `platform.thinkpad-x1`               | Intel ThinkPad X1 running NixOS               |
 | `platform.vm`                        | UEFI QEMU NixOS guest with NFS client support |
 | `workload.circuit-simulation`        | x86_64 NixOS with Home Manager                |
@@ -45,7 +45,6 @@ required on every supported host.
 | `workload.machine-learning`          | NixOS with Home Manager                       |
 | `workload.network-lab`               | NixOS                                         |
 | `workload.personal`                  | NixOS, macOS with Home Manager                |
-| `workload.photography`               | NixOS with Home Manager                       |
 | `workload.remote-access`             | NixOS, macOS                                  |
 | `workload.camera`                    | NixOS                                         |
 | `workload.server`                    | NixOS, macOS with Home Manager                |
@@ -102,13 +101,6 @@ the installed version in Hub and create/open a project to check Editor startup.
 `workload.network-lab` provides the Docker service and the NanoKVM-USB desktop
 client with serial-port access.
 It is selected by galleria and x1g13.
-
-`workload.photography` provides LightCraft through Home Manager using the
-upstream flake overlay, with unused egui patches removed for offline Cargo
-builds. It is selected by galleria. Graphics drivers remain owned by hardware
-units.
-The package skips the failing search-cancellation read-count test in upstream
-0.21.1 while retaining the rest of the test suite.
 
 `workload.deploy-rs-target` enables OpenSSH and provisions the `nixdeploy`
 service account with the narrowly scoped passwordless commands required for

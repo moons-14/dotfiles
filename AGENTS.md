@@ -40,33 +40,33 @@ Before adding configuration, decide whether it is owned by an application,
 system foundation, service, hardware family, user, profile, or individual host.
 Prefer the following placements:
 
-| Configuration                                        | Placement                                                 |
-| ---------------------------------------------------- | --------------------------------------------------------- |
-| Nix settings shared by every system host             | `modules/systems/nix/common.nix`                          |
-| NixOS-only boot configuration                        | `modules/systems/boot/.../nixos.nix`                      |
-| Disko NixOS module and CLI                           | `modules/systems/disko/`                                  |
-| macOS-wide input, document, and dialog defaults      | `modules/systems/macos-defaults/darwin.nix`               |
-| macOS Dock defaults                                  | `modules/systems/dock/darwin.nix`                         |
-| macOS trackpad defaults                              | `modules/systems/trackpad/darwin.nix`                     |
-| Finder-specific preferences                          | `modules/applications/finder/darwin.nix`                  |
-| Ghostty-specific configuration                       | `modules/applications/ghostty/`                           |
-| niri-specific configuration                          | `modules/applications/niri/`                              |
-| Desktop applications shared by labwc and niri        | `modules/profiles/interface/linux-desktop/meta.nix`       |
-| Applications and services specific to niri           | `modules/profiles/interface/niri/meta.nix`                |
-| labwc and its session configuration                  | `modules/applications/labwc/`                             |
-| A Linux package plus its macOS Homebrew cask         | `modules/applications/<name>/home.nix` and `darwin.nix`   |
-| Docker daemon and Docker group membership            | `modules/services/docker/nixos.nix`                       |
-| The laptop unit composition                          | `modules/profiles/platform/laptop/meta.nix`               |
-| The Intel ThinkPad X1 composition                    | `modules/profiles/platform/thinkpad-x1/meta.nix`          |
-| The Intel/NVIDIA desktop composition                 | `modules/profiles/platform/intel-nvidia-desktop/meta.nix` |
-| NVIDIA GPU driver configuration                      | `modules/hardwares/nvidia/`                               |
-| The development-environment unit composition         | `modules/profiles/workload/development/meta.nix`          |
-| Cross-platform fingerprint selection                 | `modules/profiles/security/fingerprint/meta.nix`          |
-| A user's OS- and Home Manager-specific configuration | `modules/users/<name>/`                                   |
-| Host-specific monitor layout                         | `hosts/<name>/home.nix`                                   |
-| Generated host disk UUIDs                            | `hosts/<name>/hardware-configuration.nix`                 |
-| Package replacement or addition                      | `overlays/`                                               |
-| Formatter, checks, or Git hooks                      | `flake/`                                                  |
+| Configuration                                        | Placement                                               |
+| ---------------------------------------------------- | ------------------------------------------------------- |
+| Nix settings shared by every system host             | `modules/systems/nix/common.nix`                        |
+| NixOS-only boot configuration                        | `modules/systems/boot/.../nixos.nix`                    |
+| Disko NixOS module and CLI                           | `modules/systems/disko/`                                |
+| macOS-wide input, document, and dialog defaults      | `modules/systems/macos-defaults/darwin.nix`             |
+| macOS Dock defaults                                  | `modules/systems/dock/darwin.nix`                       |
+| macOS trackpad defaults                              | `modules/systems/trackpad/darwin.nix`                   |
+| Finder-specific preferences                          | `modules/applications/finder/darwin.nix`                |
+| Ghostty-specific configuration                       | `modules/applications/ghostty/`                         |
+| niri-specific configuration                          | `modules/applications/niri/`                            |
+| Desktop applications shared by labwc and niri        | `modules/profiles/interface/linux-desktop/meta.nix`     |
+| Applications and services specific to niri           | `modules/profiles/interface/niri/meta.nix`              |
+| labwc and its session configuration                  | `modules/applications/labwc/`                           |
+| A Linux package plus its macOS Homebrew cask         | `modules/applications/<name>/home.nix` and `darwin.nix` |
+| Docker daemon and Docker group membership            | `modules/services/docker/nixos.nix`                     |
+| The laptop unit composition                          | `modules/profiles/platform/laptop/meta.nix`             |
+| The Intel ThinkPad X1 composition                    | `modules/profiles/platform/thinkpad-x1/meta.nix`        |
+| The NVIDIA desktop composition                       | `modules/profiles/platform/nvidia-desktop/meta.nix`     |
+| NVIDIA GPU driver configuration                      | `modules/hardwares/nvidia/`                             |
+| The development-environment unit composition         | `modules/profiles/workload/development/meta.nix`        |
+| Cross-platform fingerprint selection                 | `modules/profiles/security/fingerprint/meta.nix`        |
+| A user's OS- and Home Manager-specific configuration | `modules/users/<name>/`                                 |
+| Host-specific monitor layout                         | `hosts/<name>/home.nix`                                 |
+| Generated host disk UUIDs                            | `hosts/<name>/hardware-configuration.nix`               |
+| Package replacement or addition                      | `overlays/`                                             |
+| Formatter, checks, or Git hooks                      | `flake/`                                                |
 
 ## Unit Discovery and Identity
 
@@ -362,7 +362,7 @@ modules/profiles/
 │   └── tailscale-subnet-router/
 ├── platform/
 │   ├── nixos/
-│   ├── intel-nvidia-desktop/
+│   ├── nvidia-desktop/
 │   ├── laptop/
 │   ├── thinkpad-x1/
 │   ├── desktop/
@@ -377,7 +377,6 @@ modules/profiles/
 │   ├── machine-learning/
 │   ├── network-lab/
 │   ├── personal/
-│   ├── photography/
 │   ├── server/
 │   └── remote-access/
 └── security/
@@ -655,7 +654,7 @@ A host registry may use a specification like this:
       "interface.cli"
       "interface.labwc"
       "interface.niri"
-      "platform.intel-nvidia-desktop"
+      "platform.nvidia-desktop"
       "security.secrets"
       "security.secure-boot"
       "security.tpm-storage"
@@ -665,7 +664,6 @@ A host registry may use a specification like this:
       "workload.machine-learning"
       "workload.network-lab"
       "workload.personal"
-      "workload.photography"
     ];
   };
 
@@ -700,11 +698,9 @@ desktop sessions plus Tailscale client, SOPS, Secure Boot, and TPM-backed disk
 unlock. It selects `workload.game-development` for Unity Hub from official
 Nixpkgs, targeting Unity Editor 6000.0.72f1 installed separately through Hub. The
 profile also supports macOS through the `unity-hub` Homebrew cask, but m2 does
-not select it. galleria is the Intel/NVIDIA physical desktop shared with Windows;
-it uses dedicated NixOS partitions, LUKS, Secure Boot, and TPM-backed disk unlock.
-It selects `workload.photography` for LightCraft installed through Home Manager.
-The application uses the upstream flake overlay with unused egui patches removed
-for offline Cargo builds; the package override lives in `overlays/lightcraft.nix`.
+not select it. galleria is the AMD Ryzen/NVIDIA physical desktop shared with
+Windows. It uses a shared EFI System Partition, a dedicated NixOS LUKS partition,
+Secure Boot, and a configuration for TPM-backed disk unlock.
 galleria and x1g13 select `workload.network-lab` for Docker and
 the NanoKVM-USB desktop client with serial-port access.
 Both hosts also select `workload.circuit-simulation`, which installs only stable
@@ -765,9 +761,9 @@ hosts/
 │   ├── nixos.nix
 │   └── hardware-configuration.nix
 ├── galleria/
-│   ├── disk-identifiers.nix
 │   ├── disko.nix
 │   ├── hardware-configuration.nix
+│   ├── home.nix
 │   └── nixos.nix
 ├── x1g9/
 │   ├── nixos.nix
@@ -788,9 +784,9 @@ host-local `disko.nix` the same way. The nix-builder Disko definition mounts its
 existing VM filesystems by stable QEMU SCSI IDs and does not take destructive
 ownership of them. Do not confuse these host imports with the prohibition on
 top-level `imports` in unit configuration fragments. `hosts/galleria/disko.nix`
-manages only the two dedicated NixOS partitions by PARTUUID and deliberately
-excludes the Windows disk, Windows partitions, and the Windows EFI System
-Partition.
+references the shared EFI System Partition and the dedicated NixOS LUKS partition
+by PARTUUID. The disk's partition table and its Windows data and recovery
+partitions are outside Disko's scope.
 
 Derive the system class from the host's `system`:
 
@@ -901,7 +897,7 @@ For profile changes, additionally:
   server VM; installer remains the Home Manager-free installation ISO; x1g9
   provides niri, labwc, ly, and the personal application set; x1g13
   additionally provides the development, Tailscale client, secrets, Secure Boot,
-  and TPM storage roles; galleria remains the Intel/NVIDIA dual-boot desktop
+  and TPM storage roles; galleria remains the AMD Ryzen/NVIDIA dual-boot desktop
   with LUKS, Secure Boot, and TPM storage; m2 remains the daily-use development
   and personal machine.
 

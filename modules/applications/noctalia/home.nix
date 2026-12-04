@@ -76,7 +76,6 @@ in
           "network-connection"
           "spacer"
           "cpu"
-          "cpu-graph"
           "ram"
           "spacer"
           "taskbar"
@@ -115,12 +114,6 @@ in
         cpu = {
           type = "sysmon";
           stat = "cpu_usage";
-        };
-        cpu-graph = {
-          type = "sysmon";
-          stat = "cpu_usage";
-          visualization = "graph";
-          show_value = false;
         };
         ram = {
           type = "sysmon";

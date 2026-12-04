@@ -111,7 +111,7 @@
       "interface.labwc"
       "interface.niri"
       "networking.tailscale-client"
-      "platform.intel-nvidia-desktop"
+      "platform.nvidia-desktop"
       "security.secrets"
       "security.secure-boot"
       "security.tpm-storage"
@@ -122,7 +122,6 @@
       "workload.machine-learning"
       "workload.network-lab"
       "workload.personal"
-      "workload.photography"
       "workload.camera"
     ];
   };

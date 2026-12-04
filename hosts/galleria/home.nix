@@ -3,6 +3,21 @@
   config,
   ...
 }:
+let
+  primaryOutputs = [
+    {
+      criteria = "HDMI-A-1";
+      status = "enable";
+      position = "0,0";
+      scale = 1.5;
+    }
+    {
+      criteria = "DP-1";
+      status = "enable";
+      position = "2560,0";
+    }
+  ];
+in
 {
   # This desktop is permanently connected to AC power.
   systemd.user.services.swayidle.Service.Environment = [
@@ -17,18 +32,7 @@
         profile = {
           name = "galleria";
 
-          outputs = [
-            {
-              criteria = "HDMI-A-1";
-              status = "enable";
-              position = "0,0";
-              scale = 1.5;
-            }
-            {
-              criteria = "DP-1";
-              status = "enable";
-              position = "2560,0";
-            }
+          outputs = primaryOutputs ++ [
             {
               criteria = "DP-2";
               status = "enable";
@@ -36,6 +40,12 @@
               scale = 1.5;
             }
           ];
+        };
+      }
+      {
+        profile = {
+          name = "galleria-two-monitors";
+          outputs = primaryOutputs;
         };
       }
     ];
