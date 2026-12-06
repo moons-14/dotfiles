@@ -2,11 +2,20 @@ id = "moons/codexbar-usage"
 name = "CodexBar Usage"
 version = "1.0.0"
 plugin_api = 3
-min_noctalia = "5.0.0"
 author = "moons"
 license = "MIT"
 icon = "ai"
-description = "Codex usage limits from the CodexBar CLI."
+description = "Claude or Codex usage limits from the CodexBar CLI."
+
+[[setting]]
+key = "provider"
+type = "select"
+label_key = "settings.provider.label"
+default = "codex"
+options = [
+  { value = "codex", label_key = "settings.provider.codex" },
+  { value = "claude", label_key = "settings.provider.claude" },
+]
 
 [[widget]]
 id = "usage"

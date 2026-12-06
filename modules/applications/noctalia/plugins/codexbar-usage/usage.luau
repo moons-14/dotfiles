@@ -1,9 +1,16 @@
 local codexbar = "@codexbarPath@"
 local refreshIntervalMs = 60000
-local usagePage = "https://chatgpt.com/settings/usage"
+local providers = {
+    codex = { label = "Codex", usagePage = "https://chatgpt.com/settings/usage" },
+    claude = { label = "Claude", usagePage = "https://claude.ai/settings/usage" },
+}
 
 local refreshing = false
-local lastSuccessfulUsage = nil
+local lastSuccessfulUsage = {}
+
+local function selectedProvider()
+    return noctalia.getConfig("provider") == "claude" and "claude" or "codex"
+end
 
 local function percent(value)
     if type(value) ~= "number" then
@@ -66,13 +73,7 @@ local function resetRemaining(resetsAt, resetDescription)
     return oneDecimal(remaining / 3600) .. "h"
 end
 
-local function showError(message)
-    barWidget.setGlyph("alert-circle")
-    barWidget.setText("Codex: unavailable")
-    barWidget.setTooltip("CodexBar: " .. message)
-end
-
-local function showUsage(item, refreshError)
+local function showUsage(provider, item, refreshError)
     local usage = item.usage or {}
     local primary = usage.primary or {}
     local secondary = usage.secondary or {}
@@ -89,7 +90,7 @@ local function showUsage(item, refreshError)
     local tooltip = {
         { "5-hour usage", percent(primary.usedPercent) .. " · resets in " .. primaryReset },
         { "Weekly usage", percent(secondary.usedPercent) .. " · resets in " .. secondaryReset },
-        { "Click", "Open Codex usage settings" },
+        { "Click", "Open " .. providers[provider].label .. " usage settings" },
     }
 
     if refreshError ~= nil then
@@ -99,13 +100,15 @@ local function showUsage(item, refreshError)
     barWidget.setTooltip(tooltip)
 end
 
-local function showRefreshFailure(message)
-    if lastSuccessfulUsage ~= nil then
-        showUsage(lastSuccessfulUsage, message)
+local function showRefreshFailure(provider, message)
+    if lastSuccessfulUsage[provider] ~= nil then
+        showUsage(provider, lastSuccessfulUsage[provider], message)
         return
     end
 
-    showError(message)
+    barWidget.setGlyph("alert-circle")
+    barWidget.setText(providers[provider].label .. ": unavailable")
+    barWidget.setTooltip("CodexBar: " .. message)
 end
 
 local function refresh()
@@ -113,34 +116,37 @@ local function refresh()
         return
     end
 
+    local provider = selectedProvider()
     refreshing = true
     noctalia.runAsync(
-        -- OAuth reads the credential that Codex already stores locally and queries
-        -- the usage API directly.  The CLI source instead starts an app-server RPC
-        -- for every refresh, which is intermittent on Linux.
-        codexbar .. " usage --provider codex --source oauth --format json",
+        codexbar .. " usage --provider " .. provider .. " --source oauth --format json",
         function(result)
             refreshing = false
 
+            if provider ~= selectedProvider() then
+                refresh()
+                return
+            end
+
             if result.exitCode ~= 0 then
-                showRefreshFailure(result.stderr ~= "" and result.stderr or "codexbar exited " .. tostring(result.exitCode))
+                showRefreshFailure(provider, result.stderr ~= "" and result.stderr or "codexbar exited " .. tostring(result.exitCode))
                 return
             end
 
             local data, error = noctalia.json.decode(result.stdout)
             if data == nil then
-                showRefreshFailure("invalid CodexBar JSON: " .. (error or "unknown error"))
+                showRefreshFailure(provider, "invalid CodexBar JSON: " .. (error or "unknown error"))
                 return
             end
 
             local item = data[1] or data
             if item.error ~= nil then
-                showRefreshFailure(item.error.message or "CodexBar returned an error")
+                showRefreshFailure(provider, item.error.message or "CodexBar returned an error")
                 return
             end
 
-            lastSuccessfulUsage = item
-            showUsage(item)
+            lastSuccessfulUsage[provider] = item
+            showUsage(provider, item)
         end,
         30000
     )
@@ -152,9 +158,13 @@ function update()
 end
 
 function onClick()
-    noctalia.runAsync("xdg-open " .. usagePage)
+    noctalia.runAsync("xdg-open " .. providers[selectedProvider()].usagePage)
 end
 
 function onRightClick()
+    refresh()
+end
+
+function onConfigChanged()
     refresh()
 end

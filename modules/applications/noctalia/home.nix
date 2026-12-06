@@ -9,6 +9,7 @@ let
   codexbarUsagePlugin = pkgs.runCommand "noctalia-codexbar-usage-plugin" { } ''
     mkdir -p "$out"
     cp ${./plugins/codexbar-usage/plugin.toml} "$out/plugin.toml"
+    cp -r ${./plugins/codexbar-usage/translations} "$out/translations"
     substitute ${./plugins/codexbar-usage/usage.luau} "$out/usage.luau" \
       --replace-fail "@codexbarPath@" "${lib.getExe codexbar}"
   '';

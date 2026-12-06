@@ -24,6 +24,8 @@ in
     "SWAYIDLE_ASSUME_AC=1"
   ];
 
+  programs.noctalia.settings.plugin_settings."moons/codexbar-usage".provider = "claude";
+
   services.kanshi = {
     enable = true;
 

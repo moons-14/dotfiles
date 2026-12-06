@@ -1,0 +1,5 @@
+{
+  "settings.provider.label": "Provider",
+  "settings.provider.codex": "Codex",
+  "settings.provider.claude": "Claude"
+}
