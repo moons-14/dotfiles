@@ -375,7 +375,9 @@ modules/profiles/
 │   ├── game-development/
 │   ├── machine-learning/
 │   ├── network-lab/
-│   └── personal/
+│   ├── personal/
+│   ├── remote-access/
+│   └── server/
 └── security/
     ├── fingerprint/
     ├── secrets/

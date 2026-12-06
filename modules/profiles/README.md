@@ -44,6 +44,8 @@ required on every supported host.
 | `workload.machine-learning`          | NixOS with Home Manager                    |
 | `workload.network-lab`               | NixOS                                      |
 | `workload.personal`                  | NixOS, macOS with Home Manager             |
+| `workload.remote-access`             | NixOS, macOS                               |
+| `workload.server`                    | NixOS, macOS with Home Manager             |
 | `workload.camera`                    | NixOS                                      |
 | `networking.tailscale-client`        | NixOS, macOS                               |
 | `networking.tailscale-subnet-router` | NixOS                                      |
@@ -102,6 +104,9 @@ the installed version in Hub and create/open a project to check Editor startup.
 `workload.network-lab` provides the Docker service and the NanoKVM-USB desktop
 client with serial-port access.
 It is selected by galleria and x1g13.
+
+`workload.remote-access` enables OpenSSH for remote shell access.
+`workload.server` enables OpenSSH and the Docker application unit.
 
 `workload.personal` provides Chrome and Firefox on both NixOS and macOS.
 Firefox uses Home Manager on NixOS and a Homebrew cask on macOS.
