@@ -1,11 +1,16 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   brightnessctl = lib.getExe pkgs.brightnessctl;
   loginctl = lib.getExe' pkgs.systemd "loginctl";
   rm = lib.getExe' pkgs.coreutils "rm";
   systemctl = lib.getExe' pkgs.systemd "systemctl";
   wlopm = lib.getExe pkgs.wlopm;
-  noctalia = lib.getExe pkgs.noctalia-shell;
+  noctalia = lib.getExe config.programs.noctalia.package;
 
   brightnessState = "$XDG_RUNTIME_DIR/swayidle-brightness";
 

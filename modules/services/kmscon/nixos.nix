@@ -1,15 +1,13 @@
 { pkgs, ... }:
 {
+  fonts.packages = [ pkgs.noto-fonts-cjk-sans ];
+
   services.kmscon = {
     enable = true;
-    fonts = [
-      {
-        name = "Noto Sans Mono CJK JP";
-        package = pkgs.noto-fonts-cjk-sans;
-      }
-    ];
-    extraConfig = ''
-      xkb-layout=jp
-    '';
+
+    config = {
+      font-name = "Noto Sans Mono CJK JP";
+      xkb-layout = "jp";
+    };
   };
 }

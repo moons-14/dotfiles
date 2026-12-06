@@ -15,14 +15,14 @@
       ripgrep
       tio
       unrar
-      traceroute
       tcpdump
-      iw
       nmap
     ]
-    ++ lib.optionals stdenv.isLinux [
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      iw
       lm_sensors
       psmisc
       strace
+      traceroute
     ];
 }
