@@ -117,6 +117,7 @@
       "security.tpm-storage"
       "security.fingerprint"
       "workload.circuit-simulation"
+      "workload.claude-desktop"
       "workload.development"
       "workload.game"
       "workload.machine-learning"

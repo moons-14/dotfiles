@@ -38,6 +38,7 @@ required on every supported host.
 | `platform.thinkpad-x1`               | Intel ThinkPad X1 running NixOS               |
 | `platform.vm`                        | UEFI QEMU NixOS guest with NFS client support |
 | `workload.circuit-simulation`        | x86_64 NixOS with Home Manager                |
+| `workload.claude-desktop`            | x86_64 and aarch64 NixOS with Home Manager    |
 | `workload.deploy-rs-target`          | NixOS                                         |
 | `workload.development`               | NixOS, macOS with Home Manager                |
 | `workload.game`                      | NixOS, macOS                                  |
@@ -82,6 +83,10 @@ to download and publish machine learning models and datasets.
 `wineWow64Packages.stable` for manually installed LTspice. It is selected by
 x1g13 and galleria. LTspice and Wine prefixes remain managed manually in the
 user's home directory; the profile installs only Wine.
+
+`workload.claude-desktop` installs the Linux beta of Claude Desktop from the
+locked llm-agents input. It is selected by galleria for the graphical Claude
+Code workflow.
 
 `workload.game-development` provides Unity Hub using the official Nixpkgs
 `unityhub` package on x86_64 NixOS and the `unity-hub` Homebrew cask on macOS.
