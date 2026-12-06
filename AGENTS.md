@@ -105,7 +105,7 @@ enable option by prefixing the same components with `my` and appending `enable`.
 | `modules/applications/niri/`       | `applications.niri`       | `my.applications.niri.enable`       |
 | `modules/systems/boot/uefi/`       | `systems.boot.uefi`       | `my.systems.boot.uefi.enable`       |
 | `modules/services/docker/`         | `services.docker`         | `my.services.docker.enable`         |
-| `modules/hardwares/qemu-guest/`    | `hardwares.qemu-guest`    | `my.hardwares.qemu-guest.enable`    |
+| `modules/hardwares/nvidia/`        | `hardwares.nvidia`        | `my.hardwares.nvidia.enable`        |
 | `modules/users/moons/`             | `users.moons`             | `my.users.moons.enable`             |
 | `modules/profiles/interface/niri/` | `profiles.interface.niri` | `my.profiles.interface.niri.enable` |
 
@@ -365,21 +365,17 @@ modules/profiles/
 │   ├── nvidia-desktop/
 │   ├── laptop/
 │   ├── thinkpad-x1/
-│   ├── desktop/
-│   └── vm/
+│   └── desktop/
 ├── workload/
 │   ├── camera/
 │   ├── circuit-simulation/
 │   ├── claude-desktop/
-│   ├── deploy-rs-target/
 │   ├── development/
 │   ├── game/
 │   ├── game-development/
 │   ├── machine-learning/
 │   ├── network-lab/
-│   ├── personal/
-│   ├── server/
-│   └── remote-access/
+│   └── personal/
 └── security/
     ├── fingerprint/
     ├── secrets/
@@ -412,7 +408,7 @@ The profile layers have these responsibilities:
   workloads.
 - `platform` describes NixOS foundations and physical or virtual form factors.
   `platform.nixos` selects the shared network foundation and `services.clatd`;
-  VM, laptop, and desktop platform profiles inherit both. The network foundation
+  Laptop and desktop platform profiles inherit both. The network foundation
   uses systemd-resolved with network-provided DNS and falls back to `1.1.1.1`
   only when no DNS servers are configured.
   macOS does not need an empty symmetric platform profile.
@@ -531,66 +527,6 @@ A host registry may use a specification like this:
 ```nix
 # hosts/default.nix
 {
-  nix-example = {
-    system = "x86_64-linux";
-    stateVersion = "26.05";
-    user = "moons";
-    path = ./nix-example;
-
-    profiles = [
-      "base"
-      "interface.cli"
-      "platform.vm"
-      "workload.development"
-      "workload.remote-access"
-    ];
-  };
-
-  ops = {
-    system = "x86_64-linux";
-    stateVersion = "26.05";
-    user = "moons";
-    path = ./ops;
-
-    profiles = [
-      "base"
-      "interface.minimal"
-      "platform.vm"
-      "workload.remote-access"
-      "workload.deploy-rs-target"
-    ];
-  };
-
-  netsrv-01 = {
-    system = "x86_64-linux";
-    stateVersion = "26.05";
-    user = "moons";
-    path = ./netsrv-01;
-
-    profiles = [
-      "base"
-      "interface.minimal"
-      "platform.vm"
-      "workload.remote-access"
-      "workload.deploy-rs-target"
-      "workload.server"
-    ];
-  };
-
-  internal-app-01 = {
-    system = "x86_64-linux";
-    stateVersion = "26.05";
-    user = "moons";
-    path = ./internal-app-01;
-
-    profiles = [
-      "base"
-      "interface.minimal"
-      "platform.vm"
-      "workload.server"
-    ];
-  };
-
   installer = {
     system = "x86_64-linux";
     stateVersion = "26.05";
@@ -687,14 +623,9 @@ A host registry may use a specification like this:
 }
 ```
 
-The current role assignment is intentional: nix-example is the development VM;
-ops is the minimal-interface remote-access VM with host-specific static
-networking; netsrv-01 is the deploy-rs-managed container server VM;
-internal-app-01 is the minimal-interface container server VM;
-nix-builder is the minimal-interface remote Nix build VM with dedicated build
-and store disks; and installer builds the minimal installation ISO without Home
-Manager. x1g9 is a full NixOS desktop with niri,
-labwc, ly, the shared Linux desktop applications, and the personal workload.
+The installer builds the minimal installation ISO without Home Manager.
+x1g9 is a full NixOS desktop with niri, labwc, ly, the shared Linux desktop
+applications, and the personal workload.
 x1g13 is the secure NixOS development and personal ThinkPad, with the same
 desktop sessions plus Tailscale client, SOPS, Secure Boot, and TPM-backed disk
 unlock. It selects `workload.game-development` for Unity Hub from official
@@ -743,26 +674,8 @@ configuration fragments. For example:
 
 ```text
 hosts/
-├── nix-builder/
-│   ├── disko.nix
-│   ├── hardware-configuration.nix
-│   └── nixos.nix
-├── netsrv-01/
-│   ├── disko.nix
-│   ├── hardware-configuration.nix
-│   ├── networking.nix
-│   └── nixos.nix
 ├── installer/
 │   └── nixos.nix
-├── internal-app-01/
-│   ├── nixos.nix
-│   └── hardware-configuration.nix
-├── nix-example/
-│   ├── nixos.nix
-│   └── hardware-configuration.nix
-├── ops/
-│   ├── nixos.nix
-│   └── hardware-configuration.nix
 ├── galleria/
 │   ├── disko.nix
 │   ├── hardware-configuration.nix
@@ -781,12 +694,10 @@ hosts/
 ```
 
 `hosts/x1g9/nixos.nix` explicitly loads `hardware-configuration.nix` with the
-normal top-level Nix module `imports`. `hosts/nix-builder/nixos.nix` and
-`hosts/x1g13/nixos.nix` load their generated hardware configuration and
-host-local `disko.nix` the same way. The nix-builder Disko definition mounts its
-existing VM filesystems by stable QEMU SCSI IDs and does not take destructive
-ownership of them. Do not confuse these host imports with the prohibition on
-top-level `imports` in unit configuration fragments. `hosts/galleria/disko.nix`
+normal top-level Nix module `imports`. `hosts/x1g13/nixos.nix` loads its
+generated hardware configuration and host-local `disko.nix` the same way.
+Do not confuse these host imports with the prohibition on top-level `imports`
+in unit configuration fragments. `hosts/galleria/disko.nix`
 references the shared EFI System Partition and the dedicated NixOS LUKS partition
 by PARTUUID. The disk's partition table and its Windows data and recovery
 partitions are outside Disko's scope.
@@ -894,15 +805,12 @@ For profile changes, additionally:
   required host-owned values.
 - When adding a Darwin application fragment, verify the resulting
   `homebrew.casks` selection as well as module evaluation.
-- Preserve the intended host roles: nix-example remains the development VM;
-  ops remains the statically networked remote-access VM; internal-app-01 remains
-  the container server VM; netsrv-01 remains the deploy-rs-managed container
-  server VM; installer remains the Home Manager-free installation ISO; x1g9
-  provides niri, labwc, ly, and the personal application set; x1g13
-  additionally provides the development, Tailscale client, secrets, Secure Boot,
-  and TPM storage roles; galleria remains the AMD Ryzen/NVIDIA dual-boot desktop
-  with LUKS, Secure Boot, and TPM storage; m2 remains the daily-use development
-  and personal machine.
+- Preserve the intended host roles. The installer builds the installation ISO
+  without Home Manager. x1g9 provides niri, labwc, ly, and the personal
+  application set. x1g13 adds development, Tailscale client, secrets, Secure Boot,
+  and TPM storage. galleria remains the AMD Ryzen/NVIDIA dual-boot desktop with
+  LUKS, Secure Boot, and TPM storage. m2 remains the daily-use development and
+  personal machine.
 
 ## Commit and Pull Request Guidelines
 

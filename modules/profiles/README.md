@@ -21,40 +21,36 @@ required on every supported host.
 
 ## Compatibility
 
-| Profile                              | Supported host class                          |
-| ------------------------------------ | --------------------------------------------- |
-| `base`                               | NixOS, macOS                                  |
-| `interface.minimal`                  | NixOS, macOS with Home Manager                |
-| `interface.cli`                      | NixOS, macOS with Home Manager                |
-| `interface.gui`                      | NixOS, macOS with Home Manager                |
-| `interface.macos`                    | macOS                                         |
-| `interface.linux-desktop`            | NixOS with Home Manager                       |
-| `interface.labwc`                    | NixOS with Home Manager                       |
-| `interface.niri`                     | NixOS with Home Manager                       |
-| `platform.nixos`                     | NixOS                                         |
-| `platform.desktop`                   | Physical NixOS desktop                        |
-| `platform.laptop`                    | Physical NixOS laptop                         |
-| `platform.nvidia-desktop`            | Physical NixOS desktop with an NVIDIA GPU     |
-| `platform.thinkpad-x1`               | Intel ThinkPad X1 running NixOS               |
-| `platform.vm`                        | UEFI QEMU NixOS guest with NFS client support |
-| `workload.circuit-simulation`        | x86_64 NixOS with Home Manager                |
-| `workload.claude-desktop`            | x86_64 and aarch64 NixOS with Home Manager    |
-| `workload.deploy-rs-target`          | NixOS                                         |
-| `workload.development`               | NixOS, macOS with Home Manager                |
-| `workload.game`                      | NixOS, macOS                                  |
-| `workload.game-development`          | x86_64 NixOS with Home Manager, macOS         |
-| `workload.machine-learning`          | NixOS with Home Manager                       |
-| `workload.network-lab`               | NixOS                                         |
-| `workload.personal`                  | NixOS, macOS with Home Manager                |
-| `workload.remote-access`             | NixOS, macOS                                  |
-| `workload.camera`                    | NixOS                                         |
-| `workload.server`                    | NixOS, macOS with Home Manager                |
-| `networking.tailscale-client`        | NixOS, macOS                                  |
-| `networking.tailscale-subnet-router` | NixOS                                         |
-| `security.fingerprint`               | NixOS, macOS                                  |
-| `security.secrets`                   | NixOS, macOS                                  |
-| `security.secure-boot`               | NixOS                                         |
-| `security.tpm-storage`               | NixOS with a host-defined LUKS device         |
+| Profile                              | Supported host class                       |
+| ------------------------------------ | ------------------------------------------ |
+| `base`                               | NixOS, macOS                               |
+| `interface.minimal`                  | NixOS, macOS with Home Manager             |
+| `interface.cli`                      | NixOS, macOS with Home Manager             |
+| `interface.gui`                      | NixOS, macOS with Home Manager             |
+| `interface.macos`                    | macOS                                      |
+| `interface.linux-desktop`            | NixOS with Home Manager                    |
+| `interface.labwc`                    | NixOS with Home Manager                    |
+| `interface.niri`                     | NixOS with Home Manager                    |
+| `platform.nixos`                     | NixOS                                      |
+| `platform.desktop`                   | Physical NixOS desktop                     |
+| `platform.laptop`                    | Physical NixOS laptop                      |
+| `platform.nvidia-desktop`            | Physical NixOS desktop with an NVIDIA GPU  |
+| `platform.thinkpad-x1`               | Intel ThinkPad X1 running NixOS            |
+| `workload.circuit-simulation`        | x86_64 NixOS with Home Manager             |
+| `workload.claude-desktop`            | x86_64 and aarch64 NixOS with Home Manager |
+| `workload.development`               | NixOS, macOS with Home Manager             |
+| `workload.game`                      | NixOS, macOS                               |
+| `workload.game-development`          | x86_64 NixOS with Home Manager, macOS      |
+| `workload.machine-learning`          | NixOS with Home Manager                    |
+| `workload.network-lab`               | NixOS                                      |
+| `workload.personal`                  | NixOS, macOS with Home Manager             |
+| `workload.camera`                    | NixOS                                      |
+| `networking.tailscale-client`        | NixOS, macOS                               |
+| `networking.tailscale-subnet-router` | NixOS                                      |
+| `security.fingerprint`               | NixOS, macOS                               |
+| `security.secrets`                   | NixOS, macOS                               |
+| `security.secure-boot`               | NixOS                                      |
+| `security.tpm-storage`               | NixOS with a host-defined LUKS device      |
 
 Select independent concerns independently in `hosts/default.nix`. For example,
 a NixOS desktop can combine `interface.labwc` and `interface.niri` to provide
@@ -67,7 +63,7 @@ selects labwc. A daily-use macOS development machine can combine
 support does not implicitly select an interface or workload.
 
 `platform.nixos` selects the shared network foundation and the clatd service.
-VM, laptop, and desktop platform profiles inherit both. The network foundation
+Laptop and desktop platform profiles inherit both. The network foundation
 uses systemd-resolved with DNS supplied by DHCP or other network configuration.
 When no DNS servers are configured, it falls back to `1.1.1.1`.
 
@@ -106,10 +102,6 @@ the installed version in Hub and create/open a project to check Editor startup.
 `workload.network-lab` provides the Docker service and the NanoKVM-USB desktop
 client with serial-port access.
 It is selected by galleria and x1g13.
-
-`workload.deploy-rs-target` enables OpenSSH and provisions the `nixdeploy`
-service account with the narrowly scoped passwordless commands required for
-deploy-rs activation and rollback confirmation.
 
 `workload.personal` provides Chrome and Firefox on both NixOS and macOS.
 Firefox uses Home Manager on NixOS and a Homebrew cask on macOS.
