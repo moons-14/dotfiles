@@ -369,7 +369,6 @@ modules/profiles/
 ├── workload/
 │   ├── camera/
 │   ├── circuit-simulation/
-│   ├── claude-desktop/
 │   ├── development/
 │   ├── game/
 │   ├── game-development/
@@ -598,7 +597,6 @@ A host registry may use a specification like this:
       "security.secure-boot"
       "security.tpm-storage"
       "workload.circuit-simulation"
-      "workload.claude-desktop"
       "workload.development"
       "workload.game"
       "workload.machine-learning"
@@ -636,7 +634,9 @@ profile also supports macOS through the `unity-hub` Homebrew cask, but m2 does
 not select it. galleria is the AMD Ryzen/NVIDIA physical desktop shared with
 Windows. It uses a shared EFI System Partition, a dedicated NixOS LUKS partition,
 Secure Boot, and a configuration for TPM-backed disk unlock.
-galleria selects `workload.claude-desktop` for the graphical Claude Code workflow.
+`workload.development` provides Claude Code and Claude Desktop on x1g13,
+galleria, and m2. Claude Desktop uses the locked llm-agents package on NixOS
+and the `claude` Homebrew cask on macOS.
 galleria and x1g13 select `workload.network-lab` for Docker and
 the NanoKVM-USB desktop client with serial-port access.
 Both hosts also select `workload.circuit-simulation`, which installs only stable

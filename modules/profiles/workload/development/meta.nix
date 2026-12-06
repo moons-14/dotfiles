@@ -4,6 +4,7 @@
   includes = [
     "applications.arduino"
     "applications.claude"
+    "applications.claude-desktop"
     "applications.codex"
     "applications.codex-desktop"
     "applications.codex-session-usage"

@@ -21,38 +21,37 @@ required on every supported host.
 
 ## Compatibility
 
-| Profile                              | Supported host class                       |
-| ------------------------------------ | ------------------------------------------ |
-| `base`                               | NixOS, macOS                               |
-| `interface.minimal`                  | NixOS, macOS with Home Manager             |
-| `interface.cli`                      | NixOS, macOS with Home Manager             |
-| `interface.gui`                      | NixOS, macOS with Home Manager             |
-| `interface.macos`                    | macOS                                      |
-| `interface.linux-desktop`            | NixOS with Home Manager                    |
-| `interface.labwc`                    | NixOS with Home Manager                    |
-| `interface.niri`                     | NixOS with Home Manager                    |
-| `platform.nixos`                     | NixOS                                      |
-| `platform.desktop`                   | Physical NixOS desktop                     |
-| `platform.laptop`                    | Physical NixOS laptop                      |
-| `platform.nvidia-desktop`            | Physical NixOS desktop with an NVIDIA GPU  |
-| `platform.thinkpad-x1`               | Intel ThinkPad X1 running NixOS            |
-| `workload.circuit-simulation`        | x86_64 NixOS with Home Manager             |
-| `workload.claude-desktop`            | x86_64 and aarch64 NixOS with Home Manager |
-| `workload.development`               | NixOS, macOS with Home Manager             |
-| `workload.game`                      | NixOS, macOS                               |
-| `workload.game-development`          | x86_64 NixOS with Home Manager, macOS      |
-| `workload.machine-learning`          | NixOS with Home Manager                    |
-| `workload.network-lab`               | NixOS                                      |
-| `workload.personal`                  | NixOS, macOS with Home Manager             |
-| `workload.remote-access`             | NixOS, macOS                               |
-| `workload.server`                    | NixOS, macOS with Home Manager             |
-| `workload.camera`                    | NixOS                                      |
-| `networking.tailscale-client`        | NixOS, macOS                               |
-| `networking.tailscale-subnet-router` | NixOS                                      |
-| `security.fingerprint`               | NixOS, macOS                               |
-| `security.secrets`                   | NixOS, macOS                               |
-| `security.secure-boot`               | NixOS                                      |
-| `security.tpm-storage`               | NixOS with a host-defined LUKS device      |
+| Profile                              | Supported host class                      |
+| ------------------------------------ | ----------------------------------------- |
+| `base`                               | NixOS, macOS                              |
+| `interface.minimal`                  | NixOS, macOS with Home Manager            |
+| `interface.cli`                      | NixOS, macOS with Home Manager            |
+| `interface.gui`                      | NixOS, macOS with Home Manager            |
+| `interface.macos`                    | macOS                                     |
+| `interface.linux-desktop`            | NixOS with Home Manager                   |
+| `interface.labwc`                    | NixOS with Home Manager                   |
+| `interface.niri`                     | NixOS with Home Manager                   |
+| `platform.nixos`                     | NixOS                                     |
+| `platform.desktop`                   | Physical NixOS desktop                    |
+| `platform.laptop`                    | Physical NixOS laptop                     |
+| `platform.nvidia-desktop`            | Physical NixOS desktop with an NVIDIA GPU |
+| `platform.thinkpad-x1`               | Intel ThinkPad X1 running NixOS           |
+| `workload.circuit-simulation`        | x86_64 NixOS with Home Manager            |
+| `workload.development`               | NixOS, macOS with Home Manager            |
+| `workload.game`                      | NixOS, macOS                              |
+| `workload.game-development`          | x86_64 NixOS with Home Manager, macOS     |
+| `workload.machine-learning`          | NixOS with Home Manager                   |
+| `workload.network-lab`               | NixOS                                     |
+| `workload.personal`                  | NixOS, macOS with Home Manager            |
+| `workload.remote-access`             | NixOS, macOS                              |
+| `workload.server`                    | NixOS, macOS with Home Manager            |
+| `workload.camera`                    | NixOS                                     |
+| `networking.tailscale-client`        | NixOS, macOS                              |
+| `networking.tailscale-subnet-router` | NixOS                                     |
+| `security.fingerprint`               | NixOS, macOS                              |
+| `security.secrets`                   | NixOS, macOS                              |
+| `security.secure-boot`               | NixOS                                     |
+| `security.tpm-storage`               | NixOS with a host-defined LUKS device     |
 
 Select independent concerns independently in `hosts/default.nix`. For example,
 a NixOS desktop can combine `interface.labwc` and `interface.niri` to provide
@@ -82,9 +81,9 @@ to download and publish machine learning models and datasets.
 x1g13 and galleria. LTspice and Wine prefixes remain managed manually in the
 user's home directory; the profile installs only Wine.
 
-`workload.claude-desktop` installs the Linux beta of Claude Desktop from the
-locked llm-agents input. It is selected by galleria for the graphical Claude
-Code workflow.
+`workload.development` provides Claude Code and Claude Desktop on x1g13, galleria,
+and m2. Claude Desktop uses the Linux beta from the locked llm-agents input on
+NixOS and the `claude` Homebrew cask on macOS.
 
 `workload.game-development` provides Unity Hub using the official Nixpkgs
 `unityhub` package on x86_64 NixOS and the `unity-hub` Homebrew cask on macOS.
