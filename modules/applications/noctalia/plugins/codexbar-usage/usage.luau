@@ -1,12 +1,7 @@
-local codexbar = "@codexbarPath@"
-local refreshIntervalMs = 60000
 local providers = {
     codex = { label = "Codex", usagePage = "https://chatgpt.com/settings/usage" },
     claude = { label = "Claude", usagePage = "https://claude.ai/settings/usage" },
 }
-
-local refreshing = false
-local lastSuccessfulUsage = {}
 
 local function selectedProvider()
     return noctalia.getConfig("provider") == "claude" and "claude" or "codex"
@@ -73,16 +68,35 @@ local function resetRemaining(resetsAt, resetDescription)
     return oneDecimal(remaining / 3600) .. "h"
 end
 
-local function showUsage(provider, item, refreshError)
-    local usage = item.usage or {}
-    local primary = usage.primary or {}
-    local secondary = usage.secondary or {}
+local function render()
+    local provider = selectedProvider()
+    local label = providers[provider].label
+    local record = noctalia.state.get(provider) or {}
+    local sample = record.sample
+    local now = noctalia.nowMs()
+    local status
+    if record.error ~= nil then
+        local retryMinutes = math.max(0, math.ceil((record.retryAtMs - now) / 60000))
+        status = record.error .. " · next retry in " .. tostring(retryMinutes) .. " min"
+    end
+
+    if sample == nil then
+        local state = record.rateLimited and "rate limited" or (status and "unavailable" or "loading")
+        barWidget.setGlyph(status and "alert-circle" or "ai")
+        barWidget.setText(label .. ": " .. state)
+        barWidget.setTooltip(status or "Waiting for " .. label .. " usage")
+        return
+    end
+
+    local primary = sample.primary or {}
+    local secondary = sample.secondary or {}
     local primaryReset = resetRemaining(primary.resetsAt, primary.resetDescription)
     local secondaryReset = resetRemaining(secondary.resetsAt, secondary.resetDescription)
 
     barWidget.setGlyph("ai")
     barWidget.setText(
-        "5h:"
+        (status and "~" or "")
+            .. "5h:"
             .. percent(primary.usedPercent)
             .. " - 7d:"
             .. percent(secondary.usedPercent)
@@ -90,81 +104,33 @@ local function showUsage(provider, item, refreshError)
     local tooltip = {
         { "5-hour usage", percent(primary.usedPercent) .. " · resets in " .. primaryReset },
         { "Weekly usage", percent(secondary.usedPercent) .. " · resets in " .. secondaryReset },
-        { "Click", "Open " .. providers[provider].label .. " usage settings" },
+        { "Click", "Open " .. label .. " usage settings" },
     }
 
-    if refreshError ~= nil then
-        table.insert(tooltip, 3, { "Status", "Showing the last successful result (refresh failed: " .. refreshError .. ")" })
+    if status ~= nil then
+        local ageMinutes = math.max(0, math.floor((now - sample.updatedAtMs) / 60000))
+        table.insert(tooltip, 3, { "Status", status .. " · last reading " .. tostring(ageMinutes) .. " min ago" })
     end
 
     barWidget.setTooltip(tooltip)
 end
 
-local function showRefreshFailure(provider, message)
-    if lastSuccessfulUsage[provider] ~= nil then
-        showUsage(provider, lastSuccessfulUsage[provider], message)
-        return
-    end
-
-    barWidget.setGlyph("alert-circle")
-    barWidget.setText(providers[provider].label .. ": unavailable")
-    barWidget.setTooltip("CodexBar: " .. message)
-end
-
-local function refresh()
-    if refreshing then
-        return
-    end
-
-    local provider = selectedProvider()
-    refreshing = true
-    noctalia.runAsync(
-        codexbar .. " usage --provider " .. provider .. " --source oauth --format json",
-        function(result)
-            refreshing = false
-
-            if provider ~= selectedProvider() then
-                refresh()
-                return
-            end
-
-            if result.exitCode ~= 0 then
-                showRefreshFailure(provider, result.stderr ~= "" and result.stderr or "codexbar exited " .. tostring(result.exitCode))
-                return
-            end
-
-            local data, error = noctalia.json.decode(result.stdout)
-            if data == nil then
-                showRefreshFailure(provider, "invalid CodexBar JSON: " .. (error or "unknown error"))
-                return
-            end
-
-            local item = data[1] or data
-            if item.error ~= nil then
-                showRefreshFailure(provider, item.error.message or "CodexBar returned an error")
-                return
-            end
-
-            lastSuccessfulUsage[provider] = item
-            showUsage(provider, item)
-        end,
-        30000
-    )
-end
+noctalia.state.watch("claude", render)
+noctalia.state.watch("codex", render)
+noctalia.setUpdateInterval(60000)
 
 function update()
-    noctalia.setUpdateInterval(refreshIntervalMs)
-    refresh()
+    render()
 end
 
 function onClick()
-    noctalia.runAsync("xdg-open " .. providers[selectedProvider()].usagePage)
+    noctalia.runAsync({ "xdg-open", providers[selectedProvider()].usagePage })
 end
 
 function onRightClick()
-    refresh()
+    noctalia.state.set("refreshRequestedAt", noctalia.nowMs())
 end
 
 function onConfigChanged()
-    refresh()
+    render()
 end

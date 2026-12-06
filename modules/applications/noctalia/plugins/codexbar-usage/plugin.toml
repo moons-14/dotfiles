@@ -1,7 +1,7 @@
 id = "moons/codexbar-usage"
 name = "CodexBar Usage"
-version = "1.0.0"
-plugin_api = 3
+version = "1.1.0"
+plugin_api = 24
 author = "moons"
 license = "MIT"
 icon = "ai"
@@ -20,3 +20,7 @@ options = [
 [[widget]]
 id = "usage"
 entry = "usage.luau"
+
+[[service]]
+id = "refresh"
+entry = "refresh.luau"
