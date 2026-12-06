@@ -1,21 +1,19 @@
+{ inputs, pkgs, ... }:
 {
-  inputs,
-  pkgs,
-  ...
-}:
-{
-  home.packages = [
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
-  ];
+  programs.claude-code = {
+    enable = true;
+    package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
+    mutableSettings = true;
 
-  home.file.".claude/settings.json".text = builtins.toJSON {
-    model = "claude-opus-5-5";
-    modelSettings."claude-opus-5-5".effortLevel = "low";
+    settings = {
+      model = "claude-opus-5-5";
+      modelSettings."claude-opus-5-5".effortLevel = "low";
 
-    statusLine = {
-      type = "command";
-      command = "bun x ccusage statusline --no-offline";
-      padding = 0;
+      statusLine = {
+        type = "command";
+        command = "bun x ccusage statusline --no-offline";
+        padding = 0;
+      };
     };
   };
 }
