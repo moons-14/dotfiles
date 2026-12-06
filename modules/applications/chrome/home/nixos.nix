@@ -4,15 +4,23 @@
   ...
 }:
 let
-  # Use Chrome's default decoder selection on NVIDIA, where forced VA-API failed on AV1.
+  nvidia = config.my.hardwares.nvidia.enable;
   features = [
     "MiddleClickAutoscroll"
   ]
-  ++ lib.optionals (!config.my.hardwares.nvidia.enable) [
-    "AcceleratedVideoDecoder"
-    "AcceleratedVideoDecodeLinuxGL"
-    "PlatformHEVCDecoderSupport"
-  ];
+  ++ (
+    if nvidia then
+      [
+        "AcceleratedVideoDecodeLinuxGL"
+        "VaapiOnNvidiaGPUs"
+      ]
+    else
+      [
+        "AcceleratedVideoDecoder"
+        "AcceleratedVideoDecodeLinuxGL"
+        "PlatformHEVCDecoderSupport"
+      ]
+  );
 in
 {
   programs.google-chrome = {
@@ -22,7 +30,8 @@ in
       "--enable-features=${lib.concatStringsSep "," features}"
       "--use-gl=angle"
       "--use-angle=gl"
-    ];
+    ]
+    ++ lib.optionals nvidia [ "--ignore-gpu-blocklist" ];
   };
 
   xdg.mimeApps = {

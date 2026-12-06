@@ -8,6 +8,9 @@
   boot.initrd.luks.devices.cryptroot.device =
     "/dev/disk/by-partuuid/04295552-cbb8-4511-ac1e-1171ec20f8d1";
 
+  # Preserve this machine's current display-timing configuration with NVIDIA 620.
+  boot.kernelParams = [ "nvidia_drm.vblank=0" ];
+
   # Keep Windows data and recovery partitions out of UDisks-based file
   # managers. The shared EFI System Partition stays available as /boot.
   services.udev.extraRules = ''
