@@ -312,5 +312,27 @@ in
     ];
 
     overview.workspace-shadow.enable = false;
+
+    # Chromium and Electron select their secret-storage backend from
+    # XDG_CURRENT_DESKTOP and do not recognize niri. Advertise GNOME as a
+    # fallback so they use gnome-keyring through libsecret.
+    environment.XDG_CURRENT_DESKTOP = "niri:GNOME";
+  };
+
+  # niri imports XDG_CURRENT_DESKTOP=niri into the systemd and D-Bus activation
+  # environments at startup. Replace it before graphical-session.target starts
+  # services such as Vicinae and Noctalia, which launch applications.
+  systemd.user.services.niri-desktop-names = {
+    Unit = {
+      Description = "Advertise GNOME compatibility in the niri session";
+      After = [ "niri.service" ];
+      Before = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${lib.getExe' pkgs.dbus "dbus-update-activation-environment"} --systemd XDG_CURRENT_DESKTOP=niri:GNOME";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
   };
 }

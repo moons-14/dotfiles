@@ -215,6 +215,11 @@ in
     environment = [
       "XKB_DEFAULT_LAYOUT=jp"
       "XKB_DEFAULT_OPTIONS=ctrl:nocaps"
+      # Chromium and Electron select their secret-storage backend from
+      # XDG_CURRENT_DESKTOP and do not recognize labwc. Advertise GNOME as a
+      # fallback so they use gnome-keyring through libsecret. The systemd
+      # integration imports this value for user services.
+      "XDG_CURRENT_DESKTOP=labwc:wlroots:GNOME"
     ];
   };
 
