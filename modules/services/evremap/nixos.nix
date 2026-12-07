@@ -1,9 +1,13 @@
+{ lib, pkgs, ... }:
+let
+  deviceName = "VXE VXE Mouse 1K Dongle Mouse";
+in
 {
   services.evremap = {
     enable = true;
 
     settings = {
-      device_name = "VXE VXE Mouse 1K Dongle Mouse";
+      device_name = deviceName;
 
       remap = [
         {
@@ -17,4 +21,14 @@
       ];
     };
   };
+
+  # Skip startup and retries while the dongle is absent.
+  systemd.services.evremap.serviceConfig.ExecCondition =
+    pkgs.writeShellScript "evremap-device-present" ''
+      exec ${lib.getExe pkgs.gnugrep} -Fqsx -- ${lib.escapeShellArg deviceName} /sys/class/input/event*/device/name
+    '';
+
+  services.udev.extraRules = ''
+    SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="${deviceName}", TAG+="systemd", ENV{SYSTEMD_WANTS}+="evremap.service"
+  '';
 }
