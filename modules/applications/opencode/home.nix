@@ -5,6 +5,8 @@
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.oh-my-opencode
   ];
 
+  xdg.configFile."opencode/skills/grilling".source = inputs.skills + "/skills/productivity/grilling";
+
   home.file.".omo/omo.jsonc".text = builtins.toJSON {
     agents = {
       sisyphus.model = "openai/gpt-6.1-sol";

@@ -15,5 +15,9 @@
         padding = 0;
       };
     };
+
+    skills = {
+      grilling = inputs.skills + "/skills/productivity/grilling";
+    };
   };
 }
