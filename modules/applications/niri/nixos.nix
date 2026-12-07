@@ -5,9 +5,13 @@
   ...
 }:
 {
+  nixpkgs.overlays = [
+    (import ../../../overlays/niri.nix { inherit inputs; })
+  ];
+
   programs.niri = {
     enable = true;
-    package = inputs.niri-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
+    package = pkgs.niri-unstable;
   };
 
   # niri-flake supplies the compositor package but does not register its
