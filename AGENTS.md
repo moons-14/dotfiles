@@ -637,8 +637,9 @@ Secure Boot, and a configuration for TPM-backed disk unlock.
 `workload.development` provides Claude Code and Claude Desktop on x1g13,
 galleria, and m2. Claude Desktop uses the locked llm-agents package on NixOS
 and the `claude` Homebrew cask on macOS.
-galleria and x1g13 select `workload.network-lab` for Docker and
-the NanoKVM-USB desktop client with serial-port access.
+galleria and x1g13 select `workload.network-lab` for Docker,
+the NanoKVM-USB desktop client with serial-port access, and the PulseView logic
+analyzer.
 Both hosts also select `workload.circuit-simulation`, which installs only stable
 Wine with WoW64 support for manually installed LTspice on x86_64 NixOS with
 Home Manager. LTspice and Wine prefixes are managed manually by the user.

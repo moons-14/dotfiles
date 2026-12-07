@@ -100,8 +100,9 @@ needed. Editor versions, modules, downloads, and license state are managed by
 Hub in the user's home directory, not pinned or installed by the flake. Verify
 the installed version in Hub and create/open a project to check Editor startup.
 
-`workload.network-lab` provides the Docker service and the NanoKVM-USB desktop
-client with serial-port access.
+`workload.network-lab` provides the Docker service, the NanoKVM-USB desktop
+client with serial-port access, and the PulseView logic analyzer with the
+libsigrok udev rules for USB device access.
 It is selected by galleria and x1g13.
 
 `workload.remote-access` enables OpenSSH for remote shell access.

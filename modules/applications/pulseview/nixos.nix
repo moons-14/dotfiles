@@ -1,0 +1,3 @@
+{
+  programs.pulseview.enable = true;
+}
