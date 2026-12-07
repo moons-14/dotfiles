@@ -6,13 +6,15 @@
     powertop.enable = true;
   };
 
-  services.power-profiles-daemon.enable = true;
-  services.tlp.enable = false;
-  services.upower.enable = true;
-  services.logind.settings.Login = {
-    HandleLidSwitch = "suspend";
-    HandleLidSwitchDocked = "ignore";
-    HandleLidSwitchExternalPower = "suspend";
-    LidSwitchIgnoreInhibited = "no";
+  services = {
+    power-profiles-daemon.enable = true;
+    tlp.enable = false;
+    upower.enable = true;
+    logind.settings.Login = {
+      HandleLidSwitch = "suspend";
+      HandleLidSwitchDocked = "ignore";
+      HandleLidSwitchExternalPower = "suspend";
+      LidSwitchIgnoreInhibited = "no";
+    };
   };
 }
