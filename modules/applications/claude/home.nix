@@ -6,6 +6,7 @@
     mutableSettings = true;
 
     settings = {
+      language = "japanese";
       model = "claude-opus-5-5";
       modelSettings."claude-opus-5-5".effortLevel = "low";
 
