@@ -11,6 +11,11 @@ in
     enable = true;
     package = unstable.vesktop;
 
+    # Vesktop rewrites settings.json at startup to fill in its defaults, which
+    # replaces a managed symlink with a regular file and makes the next
+    # activation fail. Merge the declarative settings into a writable file.
+    mutableSettings = true;
+
     settings = {
       discordBranch = "stable";
 
