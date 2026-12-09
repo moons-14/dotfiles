@@ -1,5 +1,11 @@
 { inputs, pkgs, ... }:
 {
+  # The session advertises GNOME in XDG_CURRENT_DESKTOP for keyring access,
+  # which makes GLib inside fcitx5 read GNOME GSettings. Without the schemas
+  # on its search path, fcitx5 aborts at startup.
+  systemd.user.services.fcitx5-daemon.Service.Environment = [
+    "GSETTINGS_SCHEMA_DIR=${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas"
+  ];
 
   services.hazkey = {
     enable = true;
