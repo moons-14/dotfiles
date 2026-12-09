@@ -7,6 +7,16 @@
     "GSETTINGS_SCHEMA_DIR=${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas"
   ];
 
+  # fcitx5 also ships an XDG autostart entry. It races fcitx5-daemon for the
+  # D-Bus name without the environment above, crashes, and makes the daemon
+  # exit as a duplicate. Start fcitx5 only through the systemd service.
+  xdg.configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Fcitx 5
+    Hidden=true
+  '';
+
   services.hazkey = {
     enable = true;
     server.package =
