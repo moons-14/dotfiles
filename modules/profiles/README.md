@@ -69,9 +69,9 @@ uses systemd-resolved with DNS supplied by DHCP or other network configuration.
 When no DNS servers are configured, it falls back to `1.1.1.1`.
 
 `interface.minimal` provides SSH client access and key generation, Nano, htop,
-btop, fastfetch, unzip, wget, Direnv, Git, GnuPG, nh, Zellij, and Zsh for remote
-administration. `interface.cli` includes that baseline and adds the configured
-Neovim, Yazi, and the remaining interactive command-line tools.
+btop, fastfetch, unzip, wget, Direnv, Git, GnuPG, nh, tmux, Zellij, and Zsh for
+remote administration. `interface.cli` includes that baseline and adds the
+configured Neovim, Yazi, and the remaining interactive command-line tools.
 
 `workload.machine-learning` provides the Hugging Face Hub CLI for hosts used
 to download and publish machine learning models and datasets.
@@ -83,7 +83,8 @@ user's home directory; the profile installs only Wine.
 
 `workload.development` provides Claude Code and Claude Desktop on x1g13, galleria,
 and m2. Claude Desktop uses the Linux beta from the locked llm-agents input on
-NixOS and the `claude` Homebrew cask on macOS.
+NixOS and the `claude` Homebrew cask on macOS. It also provides the Incus
+command-line client for managing local or remote Incus servers.
 
 `workload.game-development` provides Unity Hub using the official Nixpkgs
 `unityhub` package on x86_64 NixOS and the `unity-hub` Homebrew cask on macOS.

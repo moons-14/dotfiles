@@ -13,6 +13,7 @@
     "applications.ghostty"
     "applications.grok"
     "applications.herdr"
+    "applications.incus"
     "applications.java"
     "applications.k9s"
     "applications.mise"

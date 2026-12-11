@@ -10,6 +10,7 @@
     "applications.nano"
     "applications.nh"
     "applications.ssh"
+    "applications.tmux"
     "applications.zellij"
     "applications.zsh"
   ];

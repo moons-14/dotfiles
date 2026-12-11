@@ -397,8 +397,8 @@ The profile layers have these responsibilities:
   optional secrets, interface, hardware, and workloads do not belong there.
 - `interface` describes how the host is operated. `interface.minimal` is shared
   by NixOS and macOS and provides the remote-administration CLI baseline,
-  including SSH, Nano, htop, Git, Zellij, and Zsh. `interface.cli` includes that
-  baseline and adds the full interactive command-line environment, including
+  including SSH, Nano, htop, Git, tmux, Zellij, and Zsh. `interface.cli`
+  includes that baseline and adds the full interactive command-line environment, including
   the configured Neovim, Yazi, and `tio`. `interface.gui` owns
   cross-platform graphical interface applications such as Vicinae.
   `interface.macos` owns the macOS Finder, Dock, trackpad, and shared default
