@@ -68,6 +68,10 @@ Laptop and desktop platform profiles inherit both. The network foundation
 uses systemd-resolved with DNS supplied by DHCP or other network configuration.
 When no DNS servers are configured, it falls back to `1.1.1.1`.
 
+`platform.desktop` and `platform.laptop` add a Memtest86+ boot menu entry. With
+Secure Boot, `systems.boot.memtest` signs the image with the Lanzaboote db key
+at `boot.lanzaboote.pkiBundle` and installs it on the ESP at boot and on switch.
+
 `interface.minimal` provides SSH client access and key generation, Nano, htop,
 btop, fastfetch, unzip, wget, Direnv, Git, GnuPG, nh, tmux, Zellij, and Zsh for
 remote administration. `interface.cli` includes that baseline and adds the
