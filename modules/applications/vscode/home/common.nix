@@ -3,6 +3,25 @@ let
   vsc = pkgs.vscode-extensions;
   inherit (lib) recursiveUpdate;
 
+  # nixpkgs links the extension's writable `temp` dir to /tmp itself. VS Code's
+  # shared process walks ~/.vscode/extensions and follows that link into all of
+  # /tmp (including `result` links to whole NixOS closures), runs out of V8 heap
+  # a few minutes after start and crashes, taking extension management (git,
+  # marketplace) down with it. Point it at a dedicated dir instead. The
+  # directory is created by systemd-tmpfiles, so this applies only on Linux.
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
+  jupyterTempDir = "/tmp/vscode-jupyter";
+  jupyter =
+    if isLinux then
+      vsc.ms-toolsai.jupyter.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          rm temp
+          ln -s ${jupyterTempDir} temp
+        '';
+      })
+    else
+      vsc.ms-toolsai.jupyter;
+
   layers = {
     common = {
       extensions =
@@ -173,7 +192,7 @@ let
 
     jupyter = {
       extensions = with vsc; [
-        ms-toolsai.jupyter
+        jupyter
         ms-python.python
       ];
       userSettings = { };
@@ -261,6 +280,9 @@ let
   mkProfile = combine;
 in
 {
+  # The jupyter extension's `temp` link target (see jupyterTempDir above).
+  systemd.user.tmpfiles.rules = lib.mkIf isLinux [ "d ${jupyterTempDir} 0700 - - -" ];
+
   programs.vscode = {
     enable = true;
     argvSettings = {
