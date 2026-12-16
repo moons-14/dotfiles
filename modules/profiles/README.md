@@ -88,7 +88,9 @@ user's home directory; the profile installs only Wine.
 `workload.development` provides Claude Code and Claude Desktop on x1g13, galleria,
 and m2. Claude Desktop uses the Linux beta from the locked llm-agents input on
 NixOS and the `claude` Homebrew cask on macOS. It also provides the Incus
-command-line client for managing local or remote Incus servers.
+command-line client for managing local or remote Incus servers. On NixOS it
+includes `systems.binfmt`, which registers QEMU emulation for `aarch64-linux`
+so those hosts can build aarch64 derivations.
 
 `workload.game-development` provides Unity Hub using the official Nixpkgs
 `unityhub` package on x86_64 NixOS and the `unity-hub` Homebrew cask on macOS.

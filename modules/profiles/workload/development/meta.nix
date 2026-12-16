@@ -21,5 +21,6 @@
     "applications.vscode"
     "applications.xcode"
     "applications.zed"
+    "systems.binfmt"
   ];
 }
