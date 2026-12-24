@@ -1,11 +1,11 @@
 { pkgs, ... }:
 let
   pname = "nanokvm-usb";
-  version = "1.1.4";
+  version = "1.2.0";
 
   src = pkgs.fetchurl {
     url = "https://github.com/sipeed/NanoKVM-USB/releases/download/v${version}/NanoKVM-USB-${version}-linux-x86_64.AppImage";
-    hash = "sha256-00MT4U2afv0qt3xFVhLr0SSmS2cLrKBlmfzqYEFuaVc=";
+    hash = "sha256-weSYKtsQ1r5wrvVZRfsKgLecV6pap/DR/o7NWVE3pI8=";
   };
 
   appimageContents = pkgs.appimageTools.extractType2 {

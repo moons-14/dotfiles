@@ -1,6 +1,6 @@
 { lib, pkgs }:
 let
-  version = "0.83.0";
+  version = "0.88.2";
   architecture =
     if pkgs.stdenv.hostPlatform.isx86_64 then
       "x86_64"
@@ -10,8 +10,8 @@ let
       throw "CodexBar CLI is only packaged for x86_64-linux and aarch64-linux";
   hash =
     {
-      x86_64 = "sha256-AORT7ObuLv2prsvYocR/Dupjka4cipIvAZueRm+AnlM=";
-      aarch64 = "sha256-lZzM5ySolFZY6ajdu6G5v0q8Qu6upnGkvQzAknBScXg=";
+      x86_64 = "sha256-yvhqai8m03IZ+YyVqYZYnGCQXSgFoT92I70hszhhkHc=";
+      aarch64 = "sha256-DJkvIhbaLfdzS3zlPSmafEIttcGivB7PCh3eOZHADkY=";
     }
     .${architecture};
 in
