@@ -572,9 +572,9 @@ A host registry may use a specification like this:
       "security.secrets"
       "security.secure-boot"
       "security.tpm-storage"
-      "workload.camera"
       "workload.circuit-simulation"
       "workload.development"
+      "workload.game"
       "workload.game-development"
       "workload.network-lab"
       "workload.personal"
@@ -592,10 +592,13 @@ A host registry may use a specification like this:
       "interface.cli"
       "interface.labwc"
       "interface.niri"
+      "networking.tailscale-client"
       "platform.nvidia-desktop"
+      "security.fingerprint"
       "security.secrets"
       "security.secure-boot"
       "security.tpm-storage"
+      "workload.camera"
       "workload.circuit-simulation"
       "workload.development"
       "workload.game"
@@ -617,6 +620,7 @@ A host registry may use a specification like this:
       "interface.macos"
       "security.fingerprint"
       "workload.development"
+      "workload.game"
       "workload.personal"
     ];
   };
@@ -628,12 +632,14 @@ x1g9 is a full NixOS desktop with niri, labwc, ly, the shared Linux desktop
 applications, and the personal workload.
 x1g13 is the secure NixOS development and personal ThinkPad, with the same
 desktop sessions plus Tailscale client, SOPS, Secure Boot, and TPM-backed disk
-unlock. It selects `workload.game-development` for Unity Hub from official
+unlock. It selects `workload.game` and `workload.game-development` for Unity Hub from official
 Nixpkgs, targeting Unity Editor 6000.0.72f1 installed separately through Hub. The
 profile also supports macOS through the `unity-hub` Homebrew cask, but m2 does
 not select it. galleria is the AMD Ryzen/NVIDIA physical desktop shared with
 Windows. It uses a shared EFI System Partition, a dedicated NixOS LUKS partition,
-Secure Boot, and a configuration for TPM-backed disk unlock.
+Secure Boot, and a configuration for TPM-backed disk unlock. It also selects
+the Tailscale client, fingerprint authentication, `workload.camera` for the
+v4l2loopback virtual camera, and `workload.game`.
 `workload.development` provides Claude Code and Claude Desktop on x1g13,
 galleria, and m2. Claude Desktop uses the locked llm-agents package on NixOS
 and the `claude` Homebrew cask on macOS.
@@ -646,7 +652,7 @@ Home Manager. LTspice and Wine prefixes are managed manually by the user.
 `workload.personal` selects Chrome and Firefox for x1g9, x1g13, galleria, and
 m2. Firefox uses Home Manager on NixOS and a Homebrew cask on macOS.
 m2 is the daily-use macOS development and personal machine with the macOS
-interface defaults. Keep the desktop sessions independently selectable, and
+interface defaults and the portable applications of `workload.game`. Keep the desktop sessions independently selectable, and
 keep the development and personal profiles usable across NixOS and Darwin.
 
 Treat entries in `profiles` and the exceptional `applications` field as IDs
@@ -812,7 +818,7 @@ For profile changes, additionally:
   without Home Manager. x1g9 provides niri, labwc, ly, and the personal
   application set. x1g13 adds development, Tailscale client, secrets, Secure Boot,
   and TPM storage. galleria remains the AMD Ryzen/NVIDIA dual-boot desktop with
-  LUKS, Secure Boot, and TPM storage. m2 remains the daily-use development and
+  Tailscale client, LUKS, Secure Boot, and TPM storage. m2 remains the daily-use development and
   personal machine.
 
 ## Commit and Pull Request Guidelines
