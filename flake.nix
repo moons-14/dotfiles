@@ -16,20 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Hardware / Platform
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    nixos-wsl.url = "github:nix-community/NixOS-WSL";
-
     # Desktop
     niri-flake.url = "github:sodiboo/niri-flake";
 
     nix-hazkey = {
       url = "github:aster-void/nix-hazkey";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    stylix = {
-      url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -78,9 +69,6 @@
     # Code formatting and git hooks
     treefmt-nix.url = "github:numtide/treefmt-nix";
     git-hooks-nix.url = "github:cachix/git-hooks.nix";
-
-    # Dev services
-    services-flake.url = "github:juspay/services-flake";
 
     # LLM agents
     llm-agents = {
