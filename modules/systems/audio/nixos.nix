@@ -19,7 +19,11 @@ in
     };
 
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.enable = true;
   };
+
+  # services.pipewire.jack.enable is deprecated because it exports the JACK
+  # libraries globally through LD_LIBRARY_PATH. Run JACK clients through the
+  # pw-jack wrapper instead.
+  environment.systemPackages = [ unstable.pipewire.jack ];
 }

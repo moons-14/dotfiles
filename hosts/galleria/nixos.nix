@@ -18,7 +18,8 @@
     ENV{ID_PART_ENTRY_UUID}=="6c70041b-3f65-4eb1-8b08-18ed20001877", ENV{UDISKS_IGNORE}="1"
   '';
 
-  environment.systemPackages = with inputs.browser-previews.packages.${pkgs.system}; [
-    google-chrome-beta
-  ];
+  environment.systemPackages =
+    with inputs.browser-previews.packages.${pkgs.stdenv.hostPlatform.system}; [
+      google-chrome-beta
+    ];
 }
